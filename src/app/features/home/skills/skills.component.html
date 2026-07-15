@@ -1,0 +1,71 @@
+<section class="section skills" id="skills">
+  <div class="container">
+    <div class="section-head" appReveal>
+      <p class="eyebrow">Skills</p>
+      <h2 class="section-title">The stack behind six years of Angular delivery.</h2>
+      <p class="section-sub">
+        Hover a mark to see it in its own color — this is what's actually shipped into
+        production, not a percentage bar.
+      </p>
+    </div>
+
+    <div class="skills__marquee" appReveal [revealDelay]="1">
+      <div class="skills__marquee-row">
+        <div class="skills__marquee-track skills__marquee-track--fwd">
+          @for (icon of topRow; track icon.name + '-a1') {
+            <div class="skills__tile" tabindex="0" [style.--icon-color]="'#' + icon.hex">
+              <svg class="skills__icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path [attr.d]="icon.path" />
+              </svg>
+              <span class="skills__name">{{ icon.name }}</span>
+            </div>
+          }
+          @for (icon of topRow; track icon.name + '-a2') {
+            <div class="skills__tile" tabindex="0" [style.--icon-color]="'#' + icon.hex">
+              <svg class="skills__icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path [attr.d]="icon.path" />
+              </svg>
+              <span class="skills__name">{{ icon.name }}</span>
+            </div>
+          }
+        </div>
+      </div>
+      <div class="skills__marquee-row">
+        <div class="skills__marquee-track skills__marquee-track--rev">
+          @for (icon of bottomRow; track icon.name + '-b1') {
+            <div class="skills__tile" tabindex="0" [style.--icon-color]="'#' + icon.hex">
+              <svg class="skills__icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path [attr.d]="icon.path" />
+              </svg>
+              <span class="skills__name">{{ icon.name }}</span>
+            </div>
+          }
+          @for (icon of bottomRow; track icon.name + '-b2') {
+            <div class="skills__tile" tabindex="0" [style.--icon-color]="'#' + icon.hex">
+              <svg class="skills__icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path [attr.d]="icon.path" />
+              </svg>
+              <span class="skills__name">{{ icon.name }}</span>
+            </div>
+          }
+        </div>
+      </div>
+    </div>
+
+    <div class="skills__chips">
+      @for (group of chipGroups; track group.category; let gi = $index) {
+        <div class="skills__chip-group" [style.--group-color]="dotColor(gi)" appReveal [revealDelay]="(gi % 5) + 1">
+          <h3 class="skills__chip-heading">
+            <span class="skills__chip-dot"></span>
+            {{ group.category }}
+          </h3>
+          <div class="skills__chip-list">
+            @for (item of group.items; track item) {
+              <span class="skills__chip">{{ item }}</span>
+            }
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</section>

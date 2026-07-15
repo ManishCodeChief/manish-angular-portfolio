@@ -1,0 +1,75 @@
+<header class="nav" [class.nav--scrolled]="isScrolled()">
+  <div class="container nav__inner">
+    <a class="nav__logo" routerLink="/" fragment="top" (click)="closeMenu()">
+      <span class="nav__logo-mark">{{ profile.initials }}</span>
+      <span class="nav__logo-copy">
+        <span class="nav__logo-text">{{ profile.name }}</span>
+        <span class="nav__logo-role">Front End Engineer</span>
+      </span>
+    </a>
+
+    <nav class="nav__links" aria-label="Primary">
+      @for (link of links; track link.label) {
+        @if (link.fragment) {
+          <a
+            class="nav__link"
+            [class.is-active]="activeFragment() === link.fragment"
+            [routerLink]="link.path"
+            [fragment]="link.fragment"
+          >
+            {{ link.label }}
+          </a>
+        } @else {
+          <a
+            class="nav__link"
+            [routerLink]="link.path"
+            routerLinkActive="is-active"
+            [routerLinkActiveOptions]="{ exact: false }"
+          >
+            {{ link.label }}
+          </a>
+        }
+      }
+    </nav>
+
+    <button class="nav__cmdk" type="button" (click)="palette.open()" aria-label="Open command palette">
+      <svg class="nav__cmdk-icon" viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="1.8" />
+        <line x1="21" y1="21" x2="16.2" y2="16.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+      </svg>
+      <kbd>⌘K</kbd>
+    </button>
+
+    <a class="btn btn-primary nav__cta" appMagnetic routerLink="/" fragment="contact">
+      Get in touch <span class="nav__cta-arrow">→</span>
+    </a>
+
+    <button
+      class="nav__toggle"
+      [class.is-open]="isMenuOpen()"
+      (click)="toggleMenu()"
+      aria-label="Toggle navigation menu"
+      [attr.aria-expanded]="isMenuOpen()"
+    >
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </div>
+
+  <div class="nav__mobile" [class.is-open]="isMenuOpen()">
+    @for (link of links; track link.label) {
+      <a
+        class="nav__mobile-link"
+        [routerLink]="link.path"
+        [fragment]="link.fragment"
+        (click)="closeMenu()"
+      >
+        {{ link.label }}
+      </a>
+    }
+    <a class="btn btn-primary" routerLink="/" fragment="contact" (click)="closeMenu()">
+      Get in touch →
+    </a>
+  </div>
+</header>

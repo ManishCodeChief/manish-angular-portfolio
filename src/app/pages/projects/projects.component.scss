@@ -1,0 +1,142 @@
+.projects-page {
+  padding-top: 160px;
+}
+
+.projects-page__filters {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 40px;
+}
+
+.projects-page__filter {
+  padding: 9px 20px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-dim);
+  font-size: 13.5px;
+  font-weight: 500;
+  transition: all 0.3s ease;
+
+  &:hover {
+    color: var(--text);
+    border-color: var(--border-strong);
+  }
+
+  &.is-active {
+    color: #05060a;
+    background: var(--gradient-brand);
+    border-color: transparent;
+  }
+}
+
+.projects-page__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+
+  @media (max-width: 1020px) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @media (max-width: 680px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.projects-page__card {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  overflow: hidden;
+  will-change: transform;
+
+  &:hover {
+    border-color: var(--cat-color, var(--accent-2));
+    box-shadow: 0 24px 60px -24px color-mix(in srgb, var(--cat-color, var(--accent-2)) 55%, transparent);
+  }
+
+  &:hover .projects-page__art {
+    ::ng-deep svg {
+      transform: scale(1.04);
+    }
+  }
+
+  h3 {
+    font-size: 18px;
+    margin: 14px 0 8px;
+  }
+
+  p {
+    font-size: 14px;
+    color: var(--text-dim);
+    line-height: 1.6;
+    flex: 1;
+  }
+}
+
+.projects-page__art {
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-bottom: 1px solid var(--border);
+
+  ::ng-deep svg {
+    transition: transform 0.6s var(--ease-out-quart);
+  }
+}
+
+.projects-page__body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 22px 24px 24px;
+}
+
+.projects-page__card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.projects-page__tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+
+.projects-page__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+}
+
+.projects-page__period {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--text-faint);
+}
+
+.projects-page__stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 16px;
+}
+
+.projects-page__pill {
+  font-size: 11px;
+  font-family: var(--font-mono);
+  color: var(--text-dim);
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: var(--surface-strong);
+}
+
+.projects-page__empty {
+  color: var(--text-faint);
+  grid-column: 1 / -1;
+  padding: 40px 0;
+}

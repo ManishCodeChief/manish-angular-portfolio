@@ -1,0 +1,83 @@
+@if (project(); as project) {
+  <section class="section detail">
+    <div class="container">
+      <a class="detail__back" routerLink="/projects" appReveal>← All projects</a>
+
+      <div class="detail__banner" appReveal [revealDelay]="1">
+        <app-project-art [seed]="project.id" [category]="project.category" />
+      </div>
+
+      <div class="detail__header" appReveal [revealDelay]="1">
+        <span class="tag">{{ project.category }}</span>
+        <h1 class="detail__title">{{ project.name }}</h1>
+        <p class="detail__tagline">{{ project.tagline }}</p>
+
+        <div class="detail__meta">
+          <div>
+            <span class="detail__meta-label">Role</span>
+            <span>{{ project.role }}</span>
+          </div>
+          <div>
+            <span class="detail__meta-label">Period</span>
+            <span>{{ project.period }}</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="detail__body">
+        <div class="detail__main" appReveal [revealDelay]="2">
+          <p class="detail__description">{{ project.description }}</p>
+
+          <h2>Highlights</h2>
+          <ul class="detail__highlights">
+            @for (highlight of project.highlights; track highlight) {
+              <li>{{ highlight }}</li>
+            }
+          </ul>
+
+          @if (project.links?.length) {
+            <div class="detail__links">
+              @for (link of project.links; track link.url) {
+                <a class="btn btn-ghost" [href]="link.url" target="_blank" rel="noopener" appMagnetic>
+                  {{ link.label }} ↗
+                </a>
+              }
+            </div>
+          }
+        </div>
+
+        <aside class="detail__aside glass-card" appReveal [revealDelay]="3">
+          <h3>Stack</h3>
+          <div class="detail__stack">
+            @for (tech of project.stack; track tech) {
+              <span class="tag">{{ tech }}</span>
+            }
+          </div>
+        </aside>
+      </div>
+
+      @if (related().length) {
+        <div class="detail__related">
+          <h2>More {{ project.category }} work</h2>
+          <div class="detail__related-grid">
+            @for (item of related(); track item.id) {
+              <a class="detail__related-card glass-card" [routerLink]="['/projects', item.id]">
+                <h4>{{ item.name }}</h4>
+                <p>{{ item.tagline }}</p>
+              </a>
+            }
+          </div>
+        </div>
+      }
+    </div>
+  </section>
+} @else {
+  <section class="section detail-empty">
+    <div class="container">
+      <p class="eyebrow">Not found</p>
+      <h1 class="section-title">This project isn't published yet.</h1>
+      <p class="section-sub">It may have moved, or it's still a draft in the data file.</p>
+      <a class="btn btn-primary" routerLink="/projects">Back to all projects</a>
+    </div>
+  </section>
+}

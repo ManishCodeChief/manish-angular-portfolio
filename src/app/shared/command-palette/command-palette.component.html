@@ -1,0 +1,40 @@
+@if (palette.isOpen()) {
+  <div class="cmdk-backdrop" (click)="close()">
+    <div class="cmdk" (click)="$event.stopPropagation()">
+      <div class="cmdk__input-row">
+        <span class="cmdk__prompt">⌘K</span>
+        <input
+          #queryInput
+          class="cmdk__input"
+          type="text"
+          placeholder="Jump to a section, project, or link…"
+          autocomplete="off"
+          spellcheck="false"
+          [value]="query()"
+          (input)="onQueryChange($any($event.target).value)"
+        />
+        <button class="cmdk__esc" type="button" (click)="close()">esc</button>
+      </div>
+
+      <div class="cmdk__results">
+        @for (group of groups(); track group.group) {
+          <p class="cmdk__group-label">{{ group.group }}</p>
+          @for (item of group.items; track item.id; let i = $index) {
+            <button
+              type="button"
+              class="cmdk__item"
+              [class.is-active]="flatIndexOf(group.group, i) === activeIndex()"
+              (mouseenter)="activeIndex.set(flatIndexOf(group.group, i))"
+              (click)="select(flatIndexOf(group.group, i))"
+            >
+              <span class="cmdk__item-label">{{ item.label }}</span>
+              <span class="cmdk__item-hint">{{ item.hint }}</span>
+            </button>
+          }
+        } @empty {
+          <p class="cmdk__empty">Nothing matches "{{ query() }}".</p>
+        }
+      </div>
+    </div>
+  </div>
+}

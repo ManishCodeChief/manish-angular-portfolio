@@ -1,0 +1,26 @@
+<footer class="footer">
+  <div class="container footer__inner">
+    <div class="footer__brand">
+      <span class="footer__mark">{{ profile.initials }}</span>
+      <div>
+        <p class="footer__tagline">
+          Built with Angular {{ '19' }} — reactive architecture, motion, and a data model ready
+          for the next project.
+        </p>
+        <p class="footer__status">
+          <span class="footer__status-dot"></span>
+          {{ localTime() }} local time — {{ profile.location }}
+        </p>
+      </div>
+    </div>
+
+    <div class="footer__links">
+      <a [href]="profile.links.email">{{ profile.email }}</a>
+      <a [href]="profile.links.linkedin" target="_blank" rel="noopener">LinkedIn</a>
+      <a [href]="profile.links.github" target="_blank" rel="noopener">GitHub</a>
+      <a routerLink="/projects">Projects</a>
+    </div>
+
+    <p class="footer__copy">&copy; {{ year }} {{ profile.name }}. All rights reserved.</p>
+  </div>
+</footer>

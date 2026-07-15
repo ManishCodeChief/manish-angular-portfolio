@@ -1,0 +1,50 @@
+<section class="section featured" id="projects">
+  <div class="container">
+    <div class="section-head featured__head" appReveal>
+      <div>
+        <p class="eyebrow">Selected work</p>
+        <h2 class="section-title">Projects, from live fintech systems to personal builds.</h2>
+        <p class="section-sub">
+          This is step one of a growing archive — each card links to a full write-up, and new
+          builds slot straight into the same grid.
+        </p>
+      </div>
+      <a class="btn btn-ghost" appMagnetic routerLink="/projects">View all projects →</a>
+    </div>
+
+    <div class="featured__grid">
+      @for (project of projects; track project.id; let i = $index) {
+        <a
+          class="featured__card glass-card tilt-sheen"
+          [routerLink]="['/projects', project.id]"
+          [style.--cat-color]="categoryColorVar(project.category)"
+          appReveal
+          appTilt
+          [revealDelay]="(i % 5) + 1"
+        >
+          <div class="featured__art">
+            <app-project-art [seed]="project.id" [category]="project.category" />
+          </div>
+
+          <div class="featured__body">
+            <div class="featured__card-top">
+              <span class="featured__tag" [style.color]="categoryColorVar(project.category)">
+                <span class="featured__dot" [style.background]="categoryColorVar(project.category)"></span>
+                {{ project.category }}
+              </span>
+              <span class="featured__period">{{ project.period }}</span>
+            </div>
+            <h3>{{ project.name }}</h3>
+            <p class="featured__tagline">{{ project.tagline }}</p>
+            <div class="featured__stack">
+              @for (tech of project.stack.slice(0, 3); track tech) {
+                <span class="featured__pill">{{ tech }}</span>
+              }
+            </div>
+            <span class="featured__cta">Read case study <span class="arrow">→</span></span>
+          </div>
+        </a>
+      }
+    </div>
+  </div>
+</section>

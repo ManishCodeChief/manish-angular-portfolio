@@ -1,0 +1,127 @@
+.featured__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.featured__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(255px, 1fr));
+  gap: 18px;
+
+  @media (max-width: 640px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.featured__card {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  overflow: hidden;
+  will-change: transform;
+
+  &:hover {
+    border-color: var(--cat-color, var(--accent-2));
+    box-shadow: 0 24px 60px -24px color-mix(in srgb, var(--cat-color, var(--accent-2)) 55%, transparent);
+  }
+
+  &:hover .arrow {
+    transform: translateX(4px);
+  }
+
+  &:hover .featured__art {
+    ::ng-deep svg {
+      transform: scale(1.04);
+    }
+  }
+}
+
+.featured__art {
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-bottom: 1px solid var(--border);
+
+  ::ng-deep svg {
+    transition: transform 0.6s var(--ease-out-quart);
+  }
+}
+
+.featured__body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 18px 20px 20px;
+}
+
+.featured__card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.featured__tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.02em;
+}
+
+.featured__dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+}
+
+.featured__period {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-faint);
+}
+
+.featured__card h3 {
+  font-size: 16.5px;
+  margin-bottom: 6px;
+  line-height: 1.3;
+}
+
+.featured__tagline {
+  font-size: 13px;
+  color: var(--text-dim);
+  line-height: 1.55;
+  flex: 1;
+}
+
+.featured__stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 14px 0 16px;
+}
+
+.featured__pill {
+  font-size: 10.5px;
+  font-family: var(--font-mono);
+  color: var(--text-dim);
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: var(--surface-strong);
+}
+
+.featured__cta {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--accent-3);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.arrow {
+  transition: transform 0.3s var(--ease-out-quart);
+}

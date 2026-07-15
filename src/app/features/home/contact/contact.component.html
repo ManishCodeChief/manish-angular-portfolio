@@ -1,0 +1,61 @@
+<section class="section contact" id="contact">
+  <div class="container contact__grid">
+    <div class="contact__intro" appReveal>
+      <p class="eyebrow">Contact</p>
+      <h2 class="section-title">Building the next Angular migration or product? Let's talk.</h2>
+      <p class="section-sub">
+        Open to front end and full-stack Angular roles — especially where reactive architecture
+        and fintech-grade reliability matter.
+      </p>
+
+      <div class="contact__details">
+        <a class="contact__detail" [href]="profile.links.email" appMagnetic>
+          <span class="contact__detail-label">Email</span>
+          <span>{{ profile.email }}</span>
+        </a>
+        <a class="contact__detail" [href]="profile.links.phone" appMagnetic>
+          <span class="contact__detail-label">Phone</span>
+          <span>{{ profile.phone }}</span>
+        </a>
+        <a class="contact__detail" [href]="profile.links.linkedin" target="_blank" rel="noopener" appMagnetic>
+          <span class="contact__detail-label">LinkedIn</span>
+          <span>Connect</span>
+        </a>
+        <a class="contact__detail" [href]="profile.links.github" target="_blank" rel="noopener" appMagnetic>
+          <span class="contact__detail-label">GitHub</span>
+          <span>Browse code</span>
+        </a>
+      </div>
+    </div>
+
+    <form class="contact__form glass-card" appReveal [revealDelay]="1" (ngSubmit)="onSubmit()" #contactForm="ngForm">
+      @if (submitted()) {
+        <div class="contact__success">
+          <p>Your email client should be opening now — thanks for reaching out, {{ name || 'friend' }}.</p>
+        </div>
+      } @else {
+        <label class="contact__field">
+          <span>Name</span>
+          <input type="text" name="name" [(ngModel)]="name" required placeholder="Your name" />
+        </label>
+        <label class="contact__field">
+          <span>Email</span>
+          <input type="email" name="email" [(ngModel)]="email" required placeholder="you@company.com" />
+        </label>
+        <label class="contact__field">
+          <span>Message</span>
+          <textarea
+            name="message"
+            rows="4"
+            [(ngModel)]="message"
+            required
+            placeholder="Tell me about the role or project"
+          ></textarea>
+        </label>
+        <button class="btn btn-primary" type="submit" appMagnetic [disabled]="contactForm.invalid">
+          Send message
+        </button>
+      }
+    </form>
+  </div>
+</section>

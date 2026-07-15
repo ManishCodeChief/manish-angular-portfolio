@@ -1,0 +1,180 @@
+/* Two dense strips of brand marks drifting in opposite directions —
+   grayscale, snap to real color and lift on hover/focus. Each row pauses
+   independently on hover so a mark can be read without drifting away. */
+.skills__marquee {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 56px;
+  padding: 20px 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.skills__marquee-row {
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
+}
+
+.skills__marquee-track {
+  display: flex;
+  width: max-content;
+  gap: 10px;
+}
+
+.skills__marquee-track--fwd {
+  animation: skills-scroll-fwd 32s linear infinite;
+}
+
+.skills__marquee-track--rev {
+  animation: skills-scroll-rev 32s linear infinite;
+}
+
+.skills__marquee-row:hover .skills__marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes skills-scroll-fwd {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes skills-scroll-rev {
+  from {
+    transform: translateX(-50%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+.skills__tile {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 92px;
+  flex-shrink: 0;
+  padding: 9px 8px;
+  border-radius: 9px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  transition: transform 0.35s var(--ease-spring), border-color 0.35s ease, background 0.35s ease,
+    box-shadow 0.35s ease;
+  cursor: default;
+
+  &:hover,
+  &:focus-visible {
+    transform: translateY(-3px) scale(1.04);
+    border-color: color-mix(in srgb, var(--icon-color) 55%, var(--border-strong));
+    background: color-mix(in srgb, var(--icon-color) 10%, var(--surface));
+    box-shadow: 0 12px 26px -14px color-mix(in srgb, var(--icon-color) 70%, transparent);
+    outline: none;
+  }
+
+  &:hover .skills__icon,
+  &:focus-visible .skills__icon {
+    fill: var(--icon-color);
+    filter: none;
+    transform: scale(1.08);
+  }
+
+  &:hover .skills__name,
+  &:focus-visible .skills__name {
+    color: var(--text);
+  }
+}
+
+.skills__icon {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  fill: var(--text-faint);
+  filter: grayscale(1);
+  transition: fill 0.35s ease, transform 0.35s var(--ease-spring), filter 0.35s ease;
+}
+
+.skills__name {
+  font-size: 11px;
+  color: var(--text-faint);
+  transition: color 0.35s ease;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skills__marquee-track--fwd,
+  .skills__marquee-track--rev {
+    animation: none;
+  }
+}
+
+.skills__chips {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+
+  @media (max-width: 760px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.skills__chip-group {
+  padding: 22px 24px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  border-left: 2px solid var(--group-color, var(--accent));
+  background: var(--surface);
+  transition: border-color 0.3s ease, background 0.3s ease, transform 0.3s var(--ease-out-quart);
+
+  &:hover {
+    background: var(--surface-strong);
+    transform: translateY(-3px);
+  }
+}
+
+.skills__chip-heading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-dim);
+  margin-bottom: 14px;
+  font-family: var(--font-body);
+}
+
+.skills__chip-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--group-color, var(--accent));
+  flex-shrink: 0;
+}
+
+.skills__chip-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.skills__chip {
+  font-size: 13px;
+  color: var(--text-dim);
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  transition: border-color 0.3s ease, color 0.3s ease, transform 0.3s var(--ease-spring);
+
+  &:hover {
+    border-color: var(--border-strong);
+    color: var(--text);
+    transform: translateY(-2px);
+  }
+}

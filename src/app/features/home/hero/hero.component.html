@@ -1,0 +1,51 @@
+<section class="hero" id="top" (mousemove)="onHeroMouseMove($event)">
+  <div class="hero__bg" aria-hidden="true">
+    <div class="hero__spotlight" #spotlight></div>
+    <span class="hero__corner hero__corner--tl"></span>
+    <span class="hero__corner hero__corner--br"></span>
+  </div>
+
+  <div class="container hero__inner">
+    <div class="hero__status" #eyebrow>
+      <span class="hero__status-dot"></span>
+      Open to fintech &amp; product engineering roles
+    </div>
+
+    <h1 class="hero__title" #title>
+      Hi, I'm <span class="gradient-text">{{ profile.name }}</span>
+    </h1>
+
+    <p class="hero__role" #roleLine>{{ currentRole }}</p>
+
+    <p class="hero__summary" #summary>{{ profile.summary }}</p>
+
+    <div class="hero__actions" #actions>
+      <a class="btn btn-primary" appMagnetic routerLink="/projects">View my work</a>
+      <a class="btn btn-ghost" appMagnetic routerLink="/" fragment="contact">Get in touch</a>
+    </div>
+
+    <dl class="hero__stats" #stats>
+      @for (stat of profile.stats; track stat.label) {
+        <div class="hero__stat">
+          <dt class="hero__stat-value gradient-text">{{ stat.value }}</dt>
+          <dd class="hero__stat-label">{{ stat.label }}</dd>
+        </div>
+      }
+    </dl>
+  </div>
+
+  <div class="hero__log" aria-hidden="true">
+    <div class="hero__log-track">
+      @for (line of logLines; track $index) {
+        <span class="hero__log-line">{{ line }}</span>
+      }
+      @for (line of logLines; track $index) {
+        <span class="hero__log-line">{{ line }}</span>
+      }
+    </div>
+  </div>
+
+  <a class="hero__cue" routerLink="/" fragment="about" aria-label="Scroll to about section">
+    <span></span>
+  </a>
+</section>

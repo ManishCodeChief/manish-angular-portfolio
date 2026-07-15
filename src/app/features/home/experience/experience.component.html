@@ -1,0 +1,63 @@
+<section class="section experience" id="experience">
+  <div class="container">
+    <div class="section-head" appReveal>
+      <p class="eyebrow">Experience</p>
+      <h2 class="section-title">From prototyping intern to migration lead.</h2>
+      <p class="section-sub">
+        Four roles, one throughline: making Angular applications faster, more reactive, and
+        easier for the next engineer to touch.
+      </p>
+    </div>
+
+    <ol class="xp">
+      @for (job of experience; track job.company; let i = $index) {
+        <li class="xp__item" appReveal [revealDelay]="(i % 5) + 1">
+          <span class="xp__index" [class.is-current]="job.current">{{ i + 1 < 10 ? '0' : '' }}{{ i + 1 }}</span>
+
+          <div class="xp__content">
+            <div class="xp__head">
+              <div>
+                <p class="xp__eyebrow" [class.is-current]="job.current">
+                  {{ job.current ? 'Current role' : 'Previous role' }}
+                </p>
+                <h3>{{ job.role }}</h3>
+                <p class="xp__company">{{ job.company }}</p>
+              </div>
+              @if (job.current) {
+                <span class="xp__period is-current">Present</span>
+              }
+            </div>
+
+            <p class="xp__headline">{{ job.bullets[0] }}</p>
+
+            @if (job.bullets.length > 1) {
+              <ul class="xp__bullets">
+                @for (bullet of job.bullets.slice(1); track bullet) {
+                  <li>{{ bullet }}</li>
+                }
+              </ul>
+            }
+
+            <div class="xp__stack">
+              @for (tech of job.stack; track tech) {
+                @if (techIcon(tech); as icon) {
+                  <span class="xp__stack-item" [style.--icon-color]="'#' + icon.hex">
+                    <svg class="xp__stack-icon" viewBox="0 0 24 24" aria-hidden="true">
+                      <path [attr.d]="icon.path" />
+                    </svg>
+                    {{ tech }}
+                  </span>
+                } @else {
+                  <span class="xp__stack-item" [style.--icon-color]="monogram(tech).colorVar">
+                    <span class="xp__stack-mono">{{ monogram(tech).initials }}</span>
+                    {{ tech }}
+                  </span>
+                }
+              }
+            </div>
+          </div>
+        </li>
+      }
+    </ol>
+  </div>
+</section>

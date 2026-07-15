@@ -1,0 +1,123 @@
+:host {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--bg-elevated);
+}
+
+.project-art {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.pa-canvas {
+  fill: var(--bg-elevated);
+}
+
+.pa-chrome {
+  fill: var(--bg-soft);
+}
+
+.pa-dot {
+  fill: var(--text-faint);
+  opacity: 0.45;
+}
+
+.pa-address {
+  fill: var(--surface-strong);
+}
+
+.pa-sidebar {
+  fill: rgba(255, 255, 255, 0.015);
+}
+
+.pa-sidebar-edge {
+  stroke: var(--border);
+  stroke-width: 0.5;
+}
+
+.pa-nav-active-bar {
+  transition: fill 0.4s ease;
+}
+
+.pa-header-title {
+  fill: var(--text-faint);
+  opacity: 0.55;
+}
+
+.pa-avatar {
+  fill: var(--surface-strong);
+  stroke: var(--border);
+  stroke-width: 0.5;
+}
+
+.pa-header-line {
+  fill: var(--text-faint);
+  opacity: 0.45;
+}
+
+.pa-card {
+  fill: var(--surface);
+  stroke: var(--border);
+  stroke-width: 0.5;
+}
+
+.pa-card-label {
+  fill: var(--text-faint);
+  opacity: 0.5;
+}
+
+.pa-card-value {
+  font-family: var(--font-mono);
+  font-size: 6.5px;
+  font-weight: 700;
+  transition: fill 0.4s ease;
+}
+
+.pa-baseline {
+  stroke: var(--border);
+  stroke-width: 0.5;
+}
+
+.pa-bar {
+  transition: fill 0.4s ease, opacity 0.4s ease, transform 0.5s var(--ease-spring);
+  transform-box: fill-box;
+  transform-origin: bottom;
+}
+
+.pa-wave-area {
+  opacity: 0.14;
+  transition: opacity 0.4s ease;
+}
+
+.pa-wave-line {
+  transition: stroke 0.4s ease;
+}
+
+.pa-row {
+  transition: fill 0.4s ease, opacity 0.4s ease, transform 0.4s var(--ease-spring);
+  transform-box: fill-box;
+  transform-origin: left;
+}
+
+/* A quiet "grow in" on hover — the whole card lifts via the parent's tilt/
+   scale, and the content itself animates a touch more for a live-dashboard
+   feel instead of a static illustration. */
+:host(:hover) .pa-bar {
+  transform: scaleY(1.08);
+}
+
+:host(:hover) .pa-wave-area {
+  opacity: 0.24;
+}
+
+:host(:hover) .pa-row.is-highlighted {
+  transform: scaleX(1.03);
+}
+
+:host(:hover) .pa-nav-active-bar {
+  transform: scaleY(1.15);
+  transform-box: fill-box;
+  transform-origin: center;
+}
