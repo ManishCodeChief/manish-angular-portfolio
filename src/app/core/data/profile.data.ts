@@ -1,9 +1,10 @@
 export const PROFILE = {
   name: 'Manish Yadav',
   initials: 'MY',
-  role: 'Front End Developer',
+  role: 'Senior Frontend Engineer',
   roles: [
-    'Angular Developer (v12–19)',
+    'Senior Frontend Engineer',
+    'Angular Specialist (v12–19)',
     'Fintech & Payments Engineer',
     'NgRx / RxJS Specialist',
     'Angular Version Migration Lead',
@@ -16,8 +17,8 @@ export const PROFILE = {
   yearsExperience: 6,
   since: 'Jan 2020',
   links: {
-    linkedin: 'https://linkedin.com/in/manish-yadav',
-    github: 'https://github.com/manish-yadav',
+    linkedin: 'https://www.linkedin.com/in/manish-yadav-62b761136',
+    github: 'https://github.com/ManishCodeChief',
     email: 'mailto:manish.ydv.dev@gmail.com',
     phone: 'tel:+919310581341',
   },

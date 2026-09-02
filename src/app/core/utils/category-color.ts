@@ -7,7 +7,7 @@ export function categoryColorVar(category: Project['category']): string {
       return 'var(--cat-fintech)';
     case 'Enterprise':
       return 'var(--cat-enterprise)';
-    case 'Personal':
+    case 'Freelance':
       return 'var(--cat-personal)';
   }
 }

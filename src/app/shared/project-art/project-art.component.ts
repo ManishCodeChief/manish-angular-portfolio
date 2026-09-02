@@ -49,7 +49,7 @@ type ArtVariant = 'bars' | 'wave' | 'rows';
 })
 export class ProjectArtComponent {
   private _seed = '';
-  private _category: Project['category'] = 'Personal';
+  private _category: Project['category'] = 'Freelance';
 
   navItems: NavItem[] = [];
   stats: StatCard[] = [];

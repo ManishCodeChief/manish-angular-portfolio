@@ -4,7 +4,7 @@
       <p class="eyebrow">Experience</p>
       <h2 class="section-title">From prototyping intern to migration lead.</h2>
       <p class="section-sub">
-        Four roles, one throughline: making Angular applications faster, more reactive, and
+        Five roles, one throughline: making Angular applications faster, more reactive, and
         easier for the next engineer to touch.
       </p>
     </div>
@@ -23,9 +23,7 @@
                 <h3>{{ job.role }}</h3>
                 <p class="xp__company">{{ job.company }}</p>
               </div>
-              @if (job.current) {
-                <span class="xp__period is-current">Present</span>
-              }
+              <span class="xp__period" [class.is-current]="job.current">{{ job.period }}</span>
             </div>
 
             <p class="xp__headline">{{ job.bullets[0] }}</p>

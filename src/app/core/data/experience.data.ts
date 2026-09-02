@@ -2,8 +2,8 @@ import { Experience } from '../models/experience.model';
 
 export const EXPERIENCE: Experience[] = [
   {
-    company: 'TalentCafeSolution — client engagement: Pay10 (Fintech / Payments)',
-    role: 'Front End Developer',
+    company: 'TalentCafe Solutions — client engagement: Pay10 (Fintech / Payments)',
+    role: 'Senior Frontend Engineer',
     period: 'Mar 2026 – Present',
     stack: ['Angular 13→19', 'RxJS', 'NgRx', 'AG Grid', 'ng-select', 'SCSS/Sass', 'Webpack 5'],
     current: true,
@@ -16,6 +16,18 @@ export const EXPERIENCE: Experience[] = [
       'Engineered a bank verification workflow with stateful Submit/Next form-control logic, improving usability of a regulated financial verification flow.',
       'Refactored a merchant listing module using AG Grid — removing legacy vanilla JS patterns and fixing column auto-sizing/reflow — alongside merchant export and pagination logic.',
       'Authored formal upgrade documentation (execution plan, dependency change report, full 13→19 roadmap) to align CTO and leadership on migration strategy.',
+    ],
+  },
+  {
+    company: 'Independent — Freelance Consulting',
+    role: 'Freelance Frontend Consultant (Angular)',
+    period: 'Apr 2025 – Mar 2026',
+    stack: ['Angular 17', 'NgRx Effects', 'RxJS', 'NestJS', 'PostgreSQL', 'Docker', 'JWT'],
+    bullets: [
+      'Delivered a multi-role School ERP (Admin, Teacher, Student) end to end for a school client — scope, estimation, build and hand-off owned solo.',
+      'Architected NgRx Effects-based reactive state, cutting UI state bugs by ~30%, with OnPush change detection and lazy-loaded feature modules improving render performance ~40%.',
+      'Reduced initial bundle size ~35% through a lazy-loaded module architecture.',
+      'Designed a normalized PostgreSQL schema across 8+ entities wired to 10+ typed REST endpoints, with JWT-secured RBAC and route guards across three roles; containerized with Docker.',
     ],
   },
   {

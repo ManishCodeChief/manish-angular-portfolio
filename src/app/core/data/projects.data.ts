@@ -14,7 +14,7 @@ export const PROJECTS: Project[] = [
     tagline: 'Live framework upgrade for a production fintech payments platform.',
     description:
       'Leading the end-to-end migration of payout-portal-fe (Pay10) from Angular 13 to 19 — a production, regulated fintech surface handling merchant payouts. Scope spans build-tooling breakage, Ivy strict-mode compilation, and a 60+ package dependency realignment, executed with formal documentation for CTO and engineering leadership sign-off.',
-    role: 'Front End Developer — Migration Lead',
+    role: 'Senior Frontend Engineer — Migration Lead',
     period: 'Mar 2026 – Present',
     category: 'Fintech',
     stack: ['Angular 13→19', 'RxJS', 'NgRx', 'AG Grid', 'ng-select', 'Webpack 5', 'Dart Sass'],
@@ -33,8 +33,8 @@ export const PROJECTS: Project[] = [
     tagline: 'Compliance-critical document upload and bank verification workflows.',
     description:
       'A set of regulated onboarding flows for merchant KYC — document upload with strict FormData/AbstractControl typing, plus a stateful bank verification flow with Submit/Next control logic, and a refactored AG Grid merchant listing with export and pagination.',
-    role: 'Front End Developer',
-    period: '2026',
+    role: 'Senior Frontend Engineer',
+    period: 'Mar 2026 – Present',
     category: 'Fintech',
     stack: ['Angular', 'Reactive Forms', 'AG Grid', 'RxJS'],
     highlights: [
@@ -69,10 +69,10 @@ export const PROJECTS: Project[] = [
     name: 'School ERP',
     tagline: 'Full-stack multi-role ERP — Admin, Teacher, and Student portals.',
     description:
-      'A personal full-stack build architected to explore NgRx Effects-based reactive state at scale: a multi-role School ERP with dedicated Admin, Teacher, and Student experiences, a normalized PostgreSQL schema, JWT-secured RBAC, and a fully containerized deployment.',
-    role: 'Personal / Freelance Project',
-    period: '2025',
-    category: 'Personal',
+      'A freelance full-stack build for a school client, architected around NgRx Effects-based reactive state: a multi-role School ERP with dedicated Admin, Teacher, and Student experiences, a normalized PostgreSQL schema, JWT-secured RBAC, and a fully containerized deployment. Owned scope, delivery and client hand-off end to end.',
+    role: 'Freelance Frontend Engineer',
+    period: 'Apr 2025 – Mar 2026',
+    category: 'Freelance',
     stack: ['Angular 17', 'NgRx Effects', 'NestJS', 'PostgreSQL', 'Docker', 'JWT'],
     highlights: [
       'Migrated state management to NgRx Effects-based reactive architecture, cutting UI state bugs by 30%.',
@@ -81,7 +81,7 @@ export const PROJECTS: Project[] = [
       'Designed a normalized PostgreSQL schema across 8+ entities, wired to 10+ typed REST endpoints.',
       'Implemented RBAC with JWT-secured auth and route guards across three roles; containerized with Docker.',
     ],
-    links: [{ label: 'Source', url: 'https://github.com/manish-yadav/school-erp' }],
+    links: [{ label: 'Source', url: 'https://github.com/ManishCodeChief/school-erp' }],
     featured: true,
     published: true,
   },

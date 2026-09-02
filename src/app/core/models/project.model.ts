@@ -11,7 +11,7 @@ export interface Project {
   description: string;
   role: string;
   period: string;
-  category: 'Enterprise' | 'Fintech' | 'Personal';
+  category: 'Enterprise' | 'Fintech' | 'Freelance';
   stack: string[];
   highlights: string[];
   links?: ProjectLink[];

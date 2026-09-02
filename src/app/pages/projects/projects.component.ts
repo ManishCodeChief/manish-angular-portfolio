@@ -20,7 +20,7 @@ type Filter = 'All' | Project['category'];
 export class ProjectsComponent {
   private readonly all = PROJECTS.filter((p) => p.published);
 
-  readonly filters: Filter[] = ['All', 'Fintech', 'Enterprise', 'Personal'];
+  readonly filters: Filter[] = ['All', 'Fintech', 'Enterprise', 'Freelance'];
   readonly activeFilter = signal<Filter>('All');
   readonly categoryColorVar = categoryColorVar;
 
