@@ -57,9 +57,9 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  width: 92px;
+  min-width: 92px;
   flex-shrink: 0;
-  padding: 9px 8px;
+  padding: 9px 12px;
   border-radius: 9px;
   background: var(--surface);
   border: 1px solid var(--border);
@@ -103,8 +103,6 @@
   color: var(--text-faint);
   transition: color 0.35s ease;
   white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
 }
 
 @media (prefers-reduced-motion: reduce) {
